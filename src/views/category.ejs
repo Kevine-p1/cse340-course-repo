@@ -29,11 +29,13 @@
     <p>
         <a href="/categories">Back to Categories</a>
     </p>
+    <% if (isAdmin) { %>
     <p>
-    <a href="/edit-category/<%= categoryDetails.category_id %>">
-        Edit Category
-    </a>
-</p>
+        <a href="/edit-category/<%= categoryDetails.category_id %>">
+            Edit Category
+        </a>
+    </p>
+<% } %>
 </main>
 
 <%- include('partials/footer') %>
