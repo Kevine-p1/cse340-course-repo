@@ -3,7 +3,7 @@
 
 <main>
     <h1><%= project.title %></h1>
-
+     
     <article class="card">
         <div class="card-content">
             <h2>Project Details</h2>
@@ -47,22 +47,60 @@
         </div>
     </article>
 
+<% if (isLoggedIn) { %>
+    <section class="volunteer-section">
+        <h2>Volunteer for This Project</h2>
+
+        <% if (isVolunteering) { %>
+            <p>You are volunteering for this project.</p>
+
+            <form
+                action="/project/<%= project.project_id %>/remove-volunteer"
+                method="POST"
+            >
+                <button type="submit">
+                    Remove Myself as Volunteer
+                </button>
+            </form>
+
+        <% } else { %>
+            <form
+                action="/project/<%= project.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit">
+                    Volunteer for This Project
+                </button>
+            </form>
+        <% } %>
+    </section>
+<% } %>
+
+
     <p>
         <a href="/projects">Back to Projects</a>
     </p>
+
+<% if (isAdmin) { %>
     <p>
-    <a href="/new-project">Add a New Service Project</a>
-</p>
-<p>
-    <a href="/edit-project/<%= project.project_id %>">
-        Edit Project
-    </a>
-</p>
-<p>
-    <a href="/assign-categories/<%= project.project_id %>">
-        Edit Categories
-    </a>
-</p>
+        <a href="/new-project">
+            Add a New Service Project
+        </a>
+    </p>
+
+    <p>
+        <a href="/edit-project/<%= project.project_id %>">
+            Edit Project
+        </a>
+    </p>
+
+    <p>
+        <a href="/assign-categories/<%= project.project_id %>">
+            Edit Categories
+        </a>
+    </p>
+<% } %>
+
 </main>
 
 <%- include('partials/footer') %>

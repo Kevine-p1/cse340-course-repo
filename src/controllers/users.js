@@ -6,6 +6,7 @@ import {
     getAllUsers
 } from '../models/users.js';
 import db from '../models/db.js';
+import { getUserVolunteerProjects } from '../models/volunteers.js';
 
 // Display the registration form
 const showUserRegistrationForm = (req, res) => {
@@ -95,17 +96,25 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
-    const user = req.session.user;
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email,
-        roleId: user.role_id
-    });
+        const volunteerProjects = await getUserVolunteerProjects(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            roleId: user.role_id,
+            volunteerProjects
+        });
+    } catch (error) {
+        next(error);
+    }
 };
-
 const requireRole = (roleName) => {
     return async (req, res, next) => {
         try {

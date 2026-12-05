@@ -42,6 +42,10 @@ import {
     showUsersPage
 } from './controllers/users.js';
 import { testErrorPage } from './controllers/errors.js';
+import {
+    processVolunteerSignup,
+    processVolunteerRemoval
+} from './controllers/volunteers.js';
 
 
 const router = express.Router();
@@ -95,6 +99,20 @@ router.post(
     '/edit-category/:id',
     categoryValidation,
     processEditCategoryForm
+);
+
+// Register the logged-in user as a volunteer
+router.post(
+    '/project/:projectId/volunteer',
+    requireLogin,
+    processVolunteerSignup
+);
+
+// Remove the logged-in user from a project
+router.post(
+    '/project/:projectId/remove-volunteer',
+    requireLogin,
+    processVolunteerRemoval
 );
 
 // User registration routes
